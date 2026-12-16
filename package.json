@@ -1,0 +1,1 @@
+{"name":"nkcase","version":"1.0.0","private":true,"scripts":{"dev":"npm --prefix backend run dev"},"dependencies":{"dotenv":"^18.0.10","mongodb":"^7.10.0"}}
