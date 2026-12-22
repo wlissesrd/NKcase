@@ -14,14 +14,14 @@ passport.use(new Strategy({ usernameField: 'email' }, async (email, password, ca
 if (!user) {
     return callback(null, false);
 }
-    const saltbuffer = user.salt.saltbuffer;
+    const saltbuffer = user.salt.buffer
 
-    crypyto.pbkdf2(password, saltbuffer, 10000, 64, 'sha512', (err, hashedpassword) => {
+    crypto.pbkdf2(password, saltbuffer, 10000, 64, 'sha512', (err, hashedpassword) => {
         if (err) {
             return callback(null, false);
         }
 
-        const userpasswordbuffer = buffer.from(user.password.buffer)
+        const userpasswordbuffer = Buffer.from(user.password.buffer)
         if(!crypto.timingSafeEqual(hashedpassword, userpasswordbuffer)) {
             return callback(null, false)
         }
@@ -85,5 +85,37 @@ return res.send({
 
     })
 })
+
+authRouter.post('/login', (req, res, next) => {
+    passport.authenticate('local', (err, user) => {
+        if (err) {
+            return res.status(500).send({
+                sucess: false,
+                statuscode: 500,
+                body: 'Error during authentication',
+                error
+            })
+        }
+        if (!user) {
+            return res.status(400).send({
+                sucess: false,
+                statuscode: 400,
+                body: 'user not found'
+            })
+        }
+        const token = jwt.sign(user, 'secret')
+        return res.status(200).send({
+            sucess: true,
+            statuscode: 200,
+            body:{ 
+                text: 'User logged in correctly',
+                user,
+                token
+
+                
+            }
+        });
+    })(req, res)
+});
 
 export default authRouter
