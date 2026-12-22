@@ -29,6 +29,8 @@ async function main() {
 
     app.use('/auth', authRouter);
 
+
+    
     app.listen(port, hostname, () => {
         console.log(`Servidor rodando em http://${hostname}:${port}`);
     });
