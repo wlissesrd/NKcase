@@ -1,22 +1,23 @@
-export const ok = (Body) => {
-return {
-        sucess: true,
-        statuscode: 200,
-        body: Body
+export const ok = (body) => {
+    return {
+        success: true,
+        statusCode: 200,
+        body
     }
-
 }
+
 export const notFound = () => {
     return {
-        sucess: false,
-        statuscode: 400,
-        body: ' not found'
+        success: false,
+        statusCode: 400,
+        body: 'not found'
     }
 }
+
 export const serverError = (error) => {
     return {
-        sucess: false,
-        statuscode: 500,
+        success: false,
+        statusCode: 500,
         body: error
     }
 }

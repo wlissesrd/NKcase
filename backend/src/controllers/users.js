@@ -7,10 +7,30 @@ export default class UsersController {
     }
     async getusers(req, res) {
         try {
-            const users =  this.dataAccess.getusers()
+            const users = await this.usersdataAccess.getusers()
             return ok (users)
         } catch (error) {
             return serverError(error)
         }
+    
+}
+
+    async deleteuser(userId) {
+        try {
+            const result = await this.usersdataAccess.deleteuser(userId)
+            return ok(result)
+        } catch (error) {
+            return serverError(error)
+        }
+    
+}
+
+async updateuser(userId, userData) {
+    try {
+        const result = await this.usersdataAccess.updateuser(userId, userData)
+        return ok(result)
+    } catch (error) {
+        return serverError(error)
+    }
 }
 }
