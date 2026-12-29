@@ -14,8 +14,8 @@ export default function Footer() {
                 </div>
             </div>
             <div>
-                Developed by Eduardo Pazitto.
-                <a href="https://www.linkedin.com/in/eduardopazitto" target='_blank' className={styles.link}>See my projects!</a>
+                Developed by Wlissis Gabriel.
+                <a href="https://www.linkedin.com/in/wlisses-gabriel-cabral-3a0bb4275/" target='_blank' className={styles.link}>See my projects!</a>
             </div>
         </footer>
     )
