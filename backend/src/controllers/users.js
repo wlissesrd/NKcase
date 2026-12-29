@@ -1,36 +1,38 @@
-import UsersdataAccess from "../dataAccess/users.js"
-import {ok, serverError} from '../helpers/httpResponse.js'
+import { ok, serverError } from "../helpers/httpResponses.js"
+import UsersDataAccess from "../dataAccess/users.js"
 
-export default class UsersController {
+export default class UsersControllers {
     constructor() {
-        this.usersdataAccess = new UsersdataAccess()
+        this.dataAccess = new UsersDataAccess()
     }
-    async getusers(req, res) {
+
+    async getUsers() {
         try {
-            const users = await this.usersdataAccess.getusers()
-            return ok (users)
+            const users = await this.dataAccess.getUsers()
+
+            return ok(users)
         } catch (error) {
             return serverError(error)
         }
-    
-}
+    }
 
-    async deleteuser(userId) {
+    async deleteUser(userId) {
         try {
-            const result = await this.usersdataAccess.deleteuser(userId)
+            const result = await this.dataAccess.deleteUser(userId)
+
             return ok(result)
         } catch (error) {
             return serverError(error)
         }
-    
-}
-
-async updateuser(userId, userData) {
-    try {
-        const result = await this.usersdataAccess.updateuser(userId, userData)
-        return ok(result)
-    } catch (error) {
-        return serverError(error)
     }
-}
+
+    async updateUser(userId, userData) {
+        try {
+            const result = await this.dataAccess.updateUser(userId, userData)
+
+            return ok(result)
+        } catch (error) {
+            return serverError(error)
+        }
+    }
 }

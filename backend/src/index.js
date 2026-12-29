@@ -1,41 +1,43 @@
-﻿import express from "express";
-import cors from "cors";
-import { mongo } from './database/mongo.js'
-import { config } from 'dotenv';
+import express from 'express'
+import cors from 'cors'
+import { Mongo } from './database/mongo.js'
+import { config } from 'dotenv' 
 import authRouter from './auth/auth.js'
 import usersRouter from './routes/users.js'
+import platesRouter from './routes/plates.js'
+import ordersRouter from './routes/orders.js'
 
-config();
+config()
 
-async function main() {
-    const hostname = "localhost";
-    const port = 3000;
+async function main () {
+    const hostname = 'localhost'
+    const port = 3000
 
-    const app = express();
-    await mongo.connect({
-        mongoconectionstring: process.env.mongo_cs,
-        mongodbname: process.env.mongo_dbname
-    });
+    const app = express()
 
-    app.use(express.json());
-    app.use(cors());
+    const mongoConnection = await Mongo.connect({ mongoConnectionString: process.env.mongo_cs, mongoDbName: process.env.mongo_dbname })
+    console.log(mongoConnection)
+    
+    app.use(express.json())
+    app.use(cors())
 
-    app.get("/", (req, res) => {
+    app.get('/', (req, res) => {
         res.send({
-            success: true,
-            statuscode: 200,
-            body: "Bem-vindo ao nkcase!"
-        });
-    });
+            success: true, 
+            statusCode: 200,
+            body: 'Bem-vindo ao nkcase!'
+        })
+    })
 
+    // routes
     app.use('/auth', authRouter)
-app.use('/users', usersRouter)    
-    app.listen(port, hostname, () => {
-        console.log(`Servidor rodando em http://${hostname}:${port}`);
-    });
+    app.use('/users', usersRouter)
+    app.use('/plates', platesRouter)
+    app.use('/orders', ordersRouter)
+    
+    app.listen(port, () => {
+        console.log(`Server running on: http://${hostname}:${port}`)
+    })
 }
 
-main().catch((error) => {
-    console.error('Erro ao iniciar servidor:', error);
-    process.exit(1);
-});
+main()

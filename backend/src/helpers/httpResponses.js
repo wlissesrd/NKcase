@@ -10,7 +10,9 @@ export const notFound = () => {
     return {
         success: false,
         statusCode: 400,
-        body: 'not found'
+        body: {
+            text: 'Not found'
+        }
     }
 }
 
